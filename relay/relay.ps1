@@ -1,20 +1,20 @@
 # SPDX-License-Identifier: MIT
 # Copyright (C) 2026 Aditya Salunkhe
-# wasmdroid's local relay, for Windows. It fetches wasmdroid-relay, one small open-source program (a Wisp server, MIT:
-# https://github.com/Aditya1404Sal/wasmdroid/tree/main/relay), into a folder of its own, checks its SHA-256 and runs it
-# on this computer only (127.0.0.1), so the phone on wasmdroid.dev reaches the internet through your own connection. The
-# relay serves wasmdroid's page only, refuses connections to this computer, to the private addresses of your network
-# and to other special ranges (the shared address space 100.64.0.0/10, multicast, reserved), carries UDP (the phone's
-# DNS and QUIC), writes no log, and stops on Ctrl+C.
+# Relay lokal VimeDroid, untuk Windows. Skrip ini mengambil vimedroid-relay, satu program open-source kecil (server
+# Wisp, MIT: https://github.com/vimehub/vimedroid/tree/main/relay), ke foldernya sendiri, memeriksa SHA-256-nya dan
+# menjalankannya hanya di komputer ini (127.0.0.1), supaya HP di vimedroid.dev menjangkau internet lewat koneksimu
+# sendiri. Relay hanya melayani halaman VimeDroid, menolak koneksi ke komputer ini, ke alamat privat jaringanmu dan
+# ke rentang khusus lain (ruang alamat bersama 100.64.0.0/10, multicast, reserved), membawa UDP (DNS dan QUIC HP),
+# tidak menulis log, dan berhenti saat Ctrl+C.
 #
-#   irm https://wasmdroid.dev/relay.ps1 | iex
+#   irm https://vimedroid.dev/relay.ps1 | iex
 #
-# Needs nothing but PowerShell 5.1 (in Windows 10 and 11); no administrator rights, nothing outside its folder (delete
-# the folder to remove it). Its only network use is the program's download from wasmdroid.dev when the folder does not
-# hold it yet, and the program runs only if it has the SHA-256 written below. WASMDROID_RELAY_DIR: its folder (default
-# ~\.wasmdroid-relay). WASMDROID_RELAY_PORT: its port (default 6001). WASMDROID_RELAY_ORIGIN: the one page origin it
-# serves (default https://wasmdroid.dev). WASMDROID_AGENT=open: your AI agent may open phones in new tabs of your
-# browser (agent.ps1 sets the agent up).
+# Hanya butuh PowerShell 5.1 (di Windows 10 dan 11); tanpa hak administrator, tanpa apa pun di luar foldernya (hapus
+# folder untuk menghapusnya). Satu-satunya pemakaian jaringan adalah unduhan program dari vimedroid.dev saat folder belum
+# memegangnya, dan program hanya berjalan bila SHA-256-nya cocok dengan yang tertulis di bawah. WASMDROID_RELAY_DIR:
+# foldernya (default ~\.vimedroid-relay). WASMDROID_RELAY_PORT: portnya (default 6001). WASMDROID_RELAY_ORIGIN: satu
+# origin halaman yang dilayani (default https://vimedroid.dev). WASMDROID_AGENT=open: agen AI kamu boleh membuka HP di
+# tab baru browser kamu (agent.ps1 mengatur agennya).
 
 # One script block, so that nothing it sets stays in your PowerShell session.
 & {
@@ -23,8 +23,8 @@
 	# Windows PowerShell's progress bar slows a download many times over.
 	$ProgressPreference = 'SilentlyContinue'
 	$Port = if ($env:WASMDROID_RELAY_PORT) { $env:WASMDROID_RELAY_PORT } else { '6001' }
-	$Origin = if ($env:WASMDROID_RELAY_ORIGIN) { $env:WASMDROID_RELAY_ORIGIN } else { 'https://wasmdroid.dev' }
-	$From = 'https://wasmdroid.dev/relay'
+	$Origin = if ($env:WASMDROID_RELAY_ORIGIN) { $env:WASMDROID_RELAY_ORIGIN } else { 'https://vimedroid.dev' }
+	$From = 'https://vimedroid.dev/relay'
 
 	# Each system's program and its SHA-256: SHA256SUMS of relay/build.sh, as is (relay.sh holds the same lines).
 	$Sums = @'
@@ -37,7 +37,7 @@ a0c07aff1a347c35f9ebd729e6590c06a48d7c18f735d459808b37b73513e3fd  wasmdroid-rela
 '@
 
 	if ($Port -notmatch '^[1-9][0-9]{0,4}$' -or [int]$Port -gt 65535) {
-		Write-Host "WASMDROID_RELAY_PORT=${Port}: give a port number from 1 to 65535."
+		Write-Host "WASMDROID_RELAY_PORT=${Port}: beri nomor port 1 sampai 65535."
 		return
 	}
 
@@ -49,7 +49,7 @@ a0c07aff1a347c35f9ebd729e6590c06a48d7c18f735d459808b37b73513e3fd  wasmdroid-rela
 		default { $null }
 	}
 	if (-not $Name) {
-		Write-Host "The relay runs on 64-bit Windows (x64 or ARM64); this computer is $Arch. On macOS or Linux, run in a terminal: curl -fsSL https://wasmdroid.dev/relay.sh | sh"
+		Write-Host "Relay berjalan di Windows 64-bit (x64 atau ARM64); komputer ini $Arch. Di macOS atau Linux, jalankan di terminal: curl -fsSL https://vimedroid.dev/relay.sh | sh"
 		return
 	}
 	$Sum = $null
@@ -57,9 +57,9 @@ a0c07aff1a347c35f9ebd729e6590c06a48d7c18f735d459808b37b73513e3fd  wasmdroid-rela
 		$f = $line -split '\s+'
 		if ($f.Count -eq 2 -and $f[1] -eq $Name) { $Sum = $f[0] }
 	}
-	if (-not $Sum) { Write-Host "This script names no relay for $Name."; return }
+	if (-not $Sum) { Write-Host "Skrip ini tidak menyebut relay untuk $Name."; return }
 
-	$Dir = if ($env:WASMDROID_RELAY_DIR) { $env:WASMDROID_RELAY_DIR } else { Join-Path $HOME '.wasmdroid-relay' }
+	$Dir = if ($env:WASMDROID_RELAY_DIR) { $env:WASMDROID_RELAY_DIR } else { Join-Path $HOME '.vimedroid-relay' }
 	$Dir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Dir)
 	$Relay = Join-Path $Dir $Name
 	$Part = "$Relay.part"
@@ -68,11 +68,11 @@ a0c07aff1a347c35f9ebd729e6590c06a48d7c18f735d459808b37b73513e3fd  wasmdroid-rela
 		(Get-FileHash -LiteralPath $File -Algorithm SHA256).Hash.ToLowerInvariant()
 	}
 	if ((Get-Sha256 $Relay) -ne $Sum) {
-		Write-Host "Fetching wasmdroid's relay into $Dir..."
+		Write-Host "Mengambil relay VimeDroid ke $Dir..."
 		try {
 			New-Item -ItemType Directory -Force -Path $Dir -ErrorAction Stop | Out-Null
 		} catch {
-			Write-Host "Could not make the folder $Dir."
+			Write-Host "Tidak bisa membuat folder $Dir."
 			return
 		}
 		Remove-Item -LiteralPath $Part -Force -ErrorAction SilentlyContinue
@@ -80,33 +80,33 @@ a0c07aff1a347c35f9ebd729e6590c06a48d7c18f735d459808b37b73513e3fd  wasmdroid-rela
 			Invoke-WebRequest -Uri "$From/$Name" -OutFile $Part -UseBasicParsing -ErrorAction Stop
 		} catch {
 			Remove-Item -LiteralPath $Part -Force -ErrorAction SilentlyContinue
-			Write-Host "The download of the relay failed ($($_.Exception.Message)). Check your internet connection, then run this again."
+			Write-Host "Unduhan relay gagal ($($_.Exception.Message)). Periksa koneksi internet kamu, lalu jalankan ini lagi."
 			return
 		}
 		if ((Get-Sha256 $Part) -ne $Sum) {
 			Remove-Item -LiteralPath $Part -Force -ErrorAction SilentlyContinue
-			Write-Host "The relay from $From/$Name is not the program this script names (its SHA-256 differs), so it was deleted without running. Run this again later."
+			Write-Host "Relay dari $From/$Name bukan program yang disebut skrip ini (SHA-256-nya berbeda), jadi dihapus tanpa dijalankan. Jalankan ini lagi nanti."
 			return
 		}
 		try {
 			Move-Item -LiteralPath $Part -Destination $Relay -Force -ErrorAction Stop
 		} catch {
-			Write-Host "Could not put the relay into $Dir."
+			Write-Host "Tidak bisa menaruh relay ke $Dir."
 			return
 		}
 	}
 
-	# The fixed name that one line of an AI client's config can name on every computer (agent.ps1 makes the same copy).
+	# Nama tetap yang bisa disebut satu baris konfigurasi klien AI di semua komputer (agent.ps1 membuat salinan yang sama).
 	# A copy that is in use is no error: the one there runs.
-	try { Copy-Item -LiteralPath $Relay -Destination (Join-Path $Dir 'wasmdroid-relay.exe') -Force -ErrorAction Stop } catch { }
+	try { Copy-Item -LiteralPath $Relay -Destination (Join-Path $Dir 'vimedroid-relay.exe') -Force -ErrorAction Stop } catch { }
 	# WASMDROID_AGENT=open lets an AI agent on this computer open phones in new tabs.
 	$RelayArgs = "-port $Port -origin `"$Origin`""
 	if ($env:WASMDROID_AGENT -ceq 'open') { $RelayArgs += ' -agent-open' }
-	# The relay itself prints the link, the port-in-use answer, and "The relay stopped." on Ctrl+C.
+	# Relay sendiri mencetak tautan, jawaban port-dipakai, dan "Relay berhenti." saat Ctrl+C.
 	try {
 		$proc = Start-Process -FilePath $Relay -ArgumentList $RelayArgs -NoNewWindow -PassThru -ErrorAction Stop
 	} catch {
-		Write-Host "The relay did not start: $($_.Exception.Message)"
+		Write-Host "Relay tidak bisa dijalankan: $($_.Exception.Message)"
 		return
 	}
 	try {
@@ -115,7 +115,7 @@ a0c07aff1a347c35f9ebd729e6590c06a48d7c18f735d459808b37b73513e3fd  wasmdroid-rela
 		# Ctrl+C reaches the relay too, which stops by itself; one that does not is ended here.
 		if (-not $proc.WaitForExit(3000)) {
 			Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
-			Write-Host 'The relay stopped.'
+			Write-Host 'Relay berhenti.'
 		}
 	}
 }
