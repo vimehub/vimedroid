@@ -1,304 +1,229 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/wasmdroid-header-dark.svg">
-    <img src="docs/wasmdroid-header-light.svg" width="549" alt="wasmdroid">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/vimedroid-header-dark.svg">
+    <img src="docs/vimedroid-header-light.svg" width="549" alt="VimeDroid">
   </picture>
 </h1>
 
-wasmdroid is an independent open-source project. It is not affiliated with, endorsed or sponsored by Google LLC, the LineageOS project or microG. Android and Google Play are trademarks of Google LLC. See [Legal](https://wasmdroid.dev/legal).
+VimeDroid adalah proyek open-source independen. Proyek ini tidak berafiliasi, didukung, atau disponsori oleh Google LLC, proyek LineageOS, atau microG. Android dan Google Play adalah merek dagang Google LLC. Lihat [Legal](https://vimedroid.dev/legal).
 
-For the wasmdroid mascot, where it is modelled on the Android robot: The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the [Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/).
+Untuk maskot VimeDroid, yang dimodelkan dari robot Android: robot Android direproduksi atau dimodifikasi dari karya yang dibuat dan dibagikan oleh Google dan digunakan sesuai ketentuan dalam [Lisensi Creative Commons 3.0 Attribution](https://creativecommons.org/licenses/by/3.0/).
 
-Android 15, 16 and 17 (LineageOS 22.2, 23.2 and 24) running entirely in a browser tab: https://wasmdroid.dev
+Android 15, 16 dan 17 (LineageOS 22.2, 23.2 dan 24) berjalan sepenuhnya di tab browser: https://vimedroid.dev
 
-## New in v11
+> **Catatan:** VimeDroid adalah versi mandiri (standalone) dari [wasmdroid](https://github.com/Aditya1404Sal/wasmdroid) oleh Aditya Salunkhe (lisensi MIT). Fitur-fiturnya sama; nama, tampilan, dan bahasa antarmuka diubah ke VimeDroid / Bahasa Indonesia. Domain publik `vimedroid.dev` masih perlu didaftarkan dan dikonfigurasi saat deploy (lihat [Build dan deploy](#build-dan-deploy-garis-besar)).
 
-<p align="center"><img src="docs/wasmdroid-v11.png" width="74%" alt="wasmdroid v11 is out: Debug and adb, crash logs, several phones, a LAN in the browser, named saves, fresh IDs, device presets and a status file, beside the winking mascot"></p>
+## Baru di v11
 
-- **Debug beside the phone:** your app's crashes as they happen, a live log of one app, and the phone's screen,
-  language, time zone, location and network speed.
-- **adb and Android Studio** on the phone, through a relay you run on your own computer.
-- **Several phones,** one per tab. The phones of one browser share a local network.
-- **Saved phones with names:** a drawer beside the phone lists every phone saved in this browser, when it was saved and
-  its setup.
-- **Fresh IDs:** every new phone gets IDs of its own.
-- **Download status:** one click saves the phone's setup, your app's crashes and its recent log as one text file.
+<p align="center"><img src="docs/wasmdroid-v11.png" width="74%" alt="VimeDroid v11 sudah rilis: Debug dan adb, log crash, beberapa HP, LAN di browser, simpanan bernama, ID baru, preset perangkat dan berkas status, di samping maskot yang mengedip"></p>
+
+- **Debug di samping HP:** crash aplikasi kamu saat terjadi, log live satu aplikasi, dan layar HP, bahasa, zona waktu, lokasi, dan kecepatan jaringan.
+- **adb dan Android Studio** di HP, melalui relay yang kamu jalankan di komputermu sendiri.
+- **Beberapa HP,** satu per tab. HP-HP dalam satu browser berbagi jaringan lokal.
+- **HP tersimpan dengan nama:** laci di samping HP menampilkan semua HP yang tersimpan di browser ini, kapan disimpan, dan pengaturannya.
+- **ID baru:** setiap HP baru mendapat ID-nya sendiri.
+- **Unduh status:** sekali klik menyimpan pengaturan HP, crash aplikasi kamu, dan log terbarunya sebagai satu berkas teks.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/page-dark.png">
-    <img src="docs/screenshots/page-light.png" width="74%" alt="wasmdroid.dev on a computer: Android's home screen on the stage, with the controls and the settings beside it">
+    <img src="docs/screenshots/page-light.png" width="74%" alt="vimedroid.dev di komputer: layar beranda Android di panggung, dengan kontrol dan pengaturan di sampingnya">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phone.png">
-    <img src="docs/screenshots/phone-light.png" width="21%" alt="The page on a phone-sized window: the phone on top, its controls in two rows under it">
+    <img src="docs/screenshots/phone-light.png" width="21%" alt="Halaman di jendela seukuran HP: HP di atas, kontrolnya dalam dua baris di bawahnya">
   </picture>
 </p>
-<p align="center"><sub>On a computer and on a phone-sized window, dark or light as your GitHub theme</sub></p>
+<p align="center"><sub>Di komputer dan di jendela seukuran HP, gelap atau terang mengikuti tema GitHub kamu</sub></p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/apps.png">
-    <img src="docs/screenshots/apps-light.png" width="49%" alt="Android's app drawer in the phone: the apps that come with it">
+    <img src="docs/screenshots/apps-light.png" width="49%" alt="Laci aplikasi Android di HP: aplikasi-aplikasi bawaannya">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/aurora.png">
-    <img src="docs/screenshots/aurora-light.png" width="49%" alt="Aurora Store in the phone, on its home screen after an anonymous login">
+    <img src="docs/screenshots/aurora-light.png" width="49%" alt="Aurora Store di HP, di layar beranda setelah login anonim">
   </picture>
 </p>
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/fennec.png">
-    <img src="docs/screenshots/fennec-light.png" width="49%" alt="Fennec in the phone showing Wikipedia's Android article, with Private relay chosen under Internet">
+    <img src="docs/screenshots/fennec-light.png" width="49%" alt="Fennec di HP menampilkan artikel Android di Wikipedia, dengan relay Pribadi dipilih di bawah Internet">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/files.png">
-    <img src="docs/screenshots/files-light.png" width="49%" alt="Add files: the portal beside the phone sends a 300 MB file into the phone's Download folder">
+    <img src="docs/screenshots/files-light.png" width="49%" alt="Tambah berkas: portal di samping HP mengirim berkas 300 MB ke folder Download HP">
   </picture>
 </p>
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/terminal.png">
-    <img src="docs/screenshots/terminal-light.png" width="49%" alt="The root terminal beside the phone: uname -a, Android 17, arm64-v8a and 4 CPUs">
+    <img src="docs/screenshots/terminal-light.png" width="49%" alt="Terminal root di samping HP: uname -a, Android 17, arm64-v8a dan 4 CPU">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/relay-guide.png">
-    <img src="docs/screenshots/relay-guide-light.png" width="49%" alt="The private relay guide: open a terminal, run one command, then Use my relay">
+    <img src="docs/screenshots/relay-guide-light.png" width="49%" alt="Panduan relay pribadi: buka terminal, jalankan satu perintah, lalu Pakai relay saya">
   </picture>
 </p>
-<p align="center"><sub>The app drawer · Aurora Store · A website in Fennec through a private relay · Add files · the root terminal · the private relay guide</sub></p>
+<p align="center"><sub>Laci aplikasi · Aurora Store · Situs web di Fennec melalui relay pribadi · Tambah berkas · terminal root · panduan relay pribadi</sub></p>
 
-Built on [unkernel](https://github.com/pithings/unkernel) by Pooya Parsa (@pi0): the Linux kernel compiled to
-WebAssembly. The Android port lives in the fork in `./unkernel` (branch `wasmdroid/v3`).
+Dibangun di atas [unkernel](https://github.com/pithings/unkernel) oleh Pooya Parsa (@pi0): kernel Linux yang dikompilasi ke
+WebAssembly. Port Android-nya ada di fork dalam `./unkernel` (branch `wasmdroid/v3`).
 
-## What you can do
+## Yang bisa kamu lakukan
 
-### Start a phone
+### Jalankan HP
 
-- Choose Android 15, 16 or 17, then start it in a tab: the phone is ready to touch about 2.6 s after Start.
-- Each version keeps its own saved phone and its own data. Save and switch saves your phone, then opens another
-  version; it gets that version's files while it saves. A shared phone or a phone file opens on its own version.
-- Use the phone on a stage with its controls beside it. The settings have two groups: Phone (CPUs 4 or 8, Screen
-  1080p or 1440p, Theme Auto, Dark or Light) and Internet (wasmdroid's relay or a private relay). Android 15 and 16
-  start from one saved phone, 1440p with 4 CPUs; Android 17 has saved phones for both screens and both CPU counts.
+- Pilih Android 15, 16 atau 17, lalu jalankan di tab: HP siap disentuh sekitar 2,6 detik setelah Start.
+- Setiap versi menyimpan HP dan datanya sendiri. Simpan dan ganti akan menyimpan HP kamu, lalu membuka versi lain; HP itu mendapat berkas versi tersebut selagi menyimpan. HP yang dibagikan atau berkas HP dibuka di versinya sendiri.
+- Pakai HP di panggung dengan kontrol di sampingnya. Pengaturan ada dua kelompok: HP (CPU 4 atau 8, Layar 1080p atau 1440p, Tema Otomatis, Gelap atau Terang) dan Internet (relay VimeDroid atau relay pribadi). Android 15 dan 16 mulai dari satu HP tersimpan, 1440p dengan 4 CPU; Android 17 punya HP tersimpan untuk kedua layar dan kedua jumlah CPU.
 
-### Apps and files
+### Aplikasi dan berkas
 
-- Sign in with a Google account (Google Play services through microG) and install apps with Aurora Store.
-- Install your own apps: drop or pick a `.apk`, or an app bundle (`.apks`, `.xapk`, `.apkm`). Games in `.xapk` files
-  get their game data.
-- Move files in and out of the phone. Add files puts files from your computer in the phone's Download folder. Get files
-  saves the phone's files to your computer: one file, or a folder's files as one `.zip`. On a wide window a portal
-  beside the phone takes dropped files.
-- Open a root terminal into the phone: Terminal, beside the phone. On a phone or a narrow window it is a line console.
+- Masuk dengan akun Google (layanan Google Play melalui microG) dan instal aplikasi dengan Aurora Store.
+- Instal aplikasi kamu sendiri: seret atau pilih `.apk`, atau app bundle (`.apks`, `.xapk`, `.apkm`). Game dalam berkas `.xapk` mendapat data gamenya.
+- Pindahkan berkas keluar-masuk HP. Tambah berkas menaruh berkas dari komputermu ke folder Download HP. Ambil berkas menyimpan berkas HP ke komputermu: satu berkas, atau berkas-berkas satu folder sebagai satu `.zip`. Di jendela lebar, portal di samping HP menerima berkas yang dijatuhkan.
+- Buka terminal root ke HP: Terminal, di samping HP. Di HP atau jendela sempit, terminalnya berupa konsol satu baris.
 
 ### Internet
 
-- Browse the internet in the phone.
-- Run a private relay: the phone's internet then goes through your own computer, with no speed cap. One command
-  fetches a small program ([relay/](relay/README.md)), checks its SHA-256 and runs it on 127.0.0.1. No Python,
-  nothing else to install. The page's relay guide has the command and a Use my relay button, which restarts Android
-  with it.
+- Jelajahi internet di HP.
+- Jalankan relay pribadi: internet HP kemudian lewat komputermu sendiri, tanpa batas kecepatan. Satu perintah mengambil program kecil ([relay/](relay/README.md)), memeriksa SHA-256-nya, dan menjalankannya di 127.0.0.1. Tanpa Python, tanpa perlu instal apa pun. Panduan relay di halaman berisi perintahnya dan tombol Pakai relay saya, yang me-restart Android dengan relay itu.
 
-### Debug and adb
+### Debug dan adb
 
-- Debug beside the phone: your app's crashes as they happen, a live log of one app, and the phone's screen, language,
-  time zone, location and network speed (4G, 3G, slow or offline). The time zone list has every zone, and the location
-  list a city in each, both with a search field; a location can also be typed as coordinates.
-- Download status saves the phone's setup, your app's crashes and its recent log as one text file; the page adds no
-  IDs, keys or internet addresses to it.
-- Use adb and Android Studio on the phone through your own relay: turn on Allow adb in Debug, run the relay, then
-  `adb connect 127.0.0.1:15555` on that computer ([relay/](relay/README.md) has the details).
+- Debug di samping HP: crash aplikasi kamu saat terjadi, log live satu aplikasi, dan layar HP, bahasa, zona waktu, lokasi dan kecepatan jaringan (4G, 3G, lambat atau offline). Daftar zona waktu berisi semua zona, dan daftar lokasi berisi satu kota di tiap zona, keduanya dengan kolom pencarian; lokasi juga bisa diketik sebagai koordinat.
+- Unduh status menyimpan pengaturan HP, crash aplikasi kamu, dan log terbarunya sebagai satu berkas teks; halaman tidak menambahkan ID, kunci, atau alamat internet ke dalamnya.
+- Pakai adb dan Android Studio di HP melalui relay kamu sendiri: nyalakan Izinkan adb di Debug, jalankan relay, lalu `adb connect 127.0.0.1:15555` di komputer itu ([relay/](relay/README.md) berisi detailnya).
 
-### Saved, several and shared phones
+### HP tersimpan, beberapa HP, dan HP bersama
 
-- Save my phone in this browser and continue it later, or download the phone as one file and load it on another
-  computer.
-- Run several phones: one per tab, also of the same Android version. Each has a name, saves on its own and shows in
-  Saved phones, where you open, rename, download or delete it. The phones of one browser share a local network
-  (10.0.2.15, 10.0.2.16, ...), for LAN games and nearby search.
-- Every new phone gets IDs of its own: its Android ID and the IDs its apps make are not the same for every visitor.
-- Share your phone with someone on a call (Beta). Press Share and send them the link. You both see two check words:
-  read them to each other, then press Send. The phone goes from your browser straight to theirs, and they go on with
-  their own copy, logins included. They download no phone first.
+- Simpan HP saya di browser ini dan lanjutkan nanti, atau unduh HP sebagai satu berkas dan muat di komputer lain.
+- Jalankan beberapa HP: satu per tab, juga dari versi Android yang sama. Setiap HP punya nama, tersimpan sendiri, dan tampil di HP tersimpan, tempat kamu membuka, mengganti nama, mengunduh, atau menghapusnya. HP-HP dalam satu browser berbagi jaringan lokal (10.0.2.15, 10.0.2.16, ...), untuk game LAN dan pencarian di sekitar.
+- Setiap HP baru mendapat ID-nya sendiri: ID Android-nya dan ID yang dibuat aplikasinya tidak sama untuk setiap pengunjung.
+- Bagikan HP kamu dengan seseorang saat menelepon (Beta). Tekan Bagikan dan kirim tautannya. Kalian berdua melihat dua kata periksa: bacakan satu sama lain, lalu tekan Kirim. HP berpindah dari browser kamu langsung ke browser mereka, dan mereka melanjutkan dengan salinannya sendiri, login ikut serta. Mereka tidak perlu mengunduh HP dulu.
 
-### And
+### Dan juga
 
-- Read What's new (each release as a card), Report a problem, Delete download, Restart Android.
-- Older releases stay at their own address: https://wasmdroid.dev/v10/, /v9/ and /v7/.
+- Baca Yang baru (setiap rilis sebagai kartu), Laporkan masalah, Hapus unduhan, Restart Android.
+- Rilis lama tetap di alamatnya sendiri: https://vimedroid.dev/v10/, /v9/ dan /v7/.
 
-## How it works
+## Cara kerja
 
-unkernel runs the real Linux kernel as WebAssembly. For Android there is a kernel variant with binder, BPF and a touch
-screen. LineageOS's arm64 code runs on unkernel's arm64 emulator, whose JIT translates it to WebAssembly, on 4 or 8
-CPUs that share one memory.
+unkernel menjalankan kernel Linux asli sebagai WebAssembly. Untuk Android ada varian kernel dengan binder, BPF, dan layar sentuh. Kode arm64 LineageOS berjalan di emulator arm64 unkernel, yang JIT-nya menerjemahkannya ke WebAssembly, di 4 atau 8 CPU yang berbagi satu memori.
 
-Android draws with OpenGL ES through Mesa's virgl driver. virglrenderer, compiled to WebAssembly, replays the drawing
-on WebGL2.
+Android menggambar dengan OpenGL ES melalui driver virgl Mesa. virglrenderer, yang dikompilasi ke WebAssembly, memutar ulang gambar di WebGL2.
 
-The page restores a snapshot of a phone that has already booted (a cold boot takes about a minute). Before you press
-Start it downloads the snapshot plus the part of the system image (about 750 to 850 MB, by version) that a restored
-phone reads first (about 400 MB in all); the rest streams in after Start. Everything is kept in the browser (OPFS) and
-checked by SHA-256, so the next visit downloads nothing.
+Halaman memulihkan snapshot HP yang sudah booting (boot dingin memakan waktu sekitar satu menit). Sebelum kamu menekan Start, halaman mengunduh snapshot ditambah bagian image sistem (sekitar 750 sampai 850 MB, tergantung versi) yang dibaca HP yang dipulihkan di awal (sekitar 400 MB semuanya); sisanya mengalir setelah Start. Semuanya disimpan di browser (OPFS) dan diperiksa dengan SHA-256, jadi kunjungan berikutnya tidak mengunduh apa pun.
 
-The phone has internet: its network card speaks Wisp (TCP and UDP over one WebSocket) to a relay, the one chosen
-under Internet in the settings. wasmdroid's relay is a Wisp server in Finland. It lets in only visitors who passed the
-captcha, carries TCP to web ports at up to 3 MB/s per visitor, passes the encrypted connections on and keeps no record
-of them. A private relay is a Wisp server of the visitor's own: `relay/` on their computer (127.0.0.1, port 6001,
-wasmdroid's page only), or one on their server behind HTTPS. The phone's traffic then leaves through that connection,
-UDP too.
+HP punya internet: kartu jaringannya berbicara Wisp (TCP dan UDP lewat satu WebSocket) ke relay, yang dipilih di bawah Internet dalam pengaturan. Relay VimeDroid adalah server Wisp di Finlandia. Relay itu hanya menerima pengunjung yang lolos captcha, meneruskan TCP ke port web hingga 3 MB/s per pengunjung, meneruskan koneksi terenkripsi, dan tidak menyimpan catatan tentang koneksi itu. Relay pribadi adalah server Wisp milik pengunjung sendiri: `relay/` di komputer mereka (127.0.0.1, port 6001, hanya untuk halaman VimeDroid), atau di server mereka di belakang HTTPS. Lalu lintas HP kemudian keluar lewat koneksi itu, UDP juga.
 
-Add files, Get files and the terminal reach Android through the guest's tty server. A file goes in as Android's shell
-user through Android's own storage view, as an app's download does, and Android's media index is told, so the Files
-app lists it.
+Tambah berkas, Ambil berkas, dan terminal menjangkau Android melalui tty server di dalam HP. Berkas masuk sebagai pengguna shell Android melalui tampilan penyimpanan Android sendiri, seperti unduhan aplikasi, dan indeks media Android diberi tahu, sehingga aplikasi Files menampilkannya.
 
-Share saves the phone, then sends it over a WebRTC data channel, encrypted, straight from one browser to the other. A
-room on the Worker carries only the two pages' set-up and progress messages. The link's secret sits after its `#`,
-which no request carries, and both pages derive the room and the check words from it.
+Bagikan menyimpan HP, lalu mengirimnya lewat kanal data WebRTC, terenkripsi, langsung dari satu browser ke browser lain. Ruangan di Worker hanya membawa pesan pengaturan dan progres kedua halaman. Rahasia tautan ada setelah `#`, yang tidak dibawa permintaan apa pun, dan kedua halaman menurunkan ruangan dan kata periksa dari rahasia itu.
 
-## Limits
+## Batasan
 
-- Chrome, Edge, Firefox or Opera on a computer, or Chrome on an Android phone. Brave works after its Shields are turned
-  off for the site (the page tells Brave users what to change). The page checks for the features it needs (JSPI, WebGL2),
-  not for browser names.
-- The phone uses 2048 MB of memory, with 4 or 8 CPUs. The browser's own memory comes on top.
-- No iPhone or iPad yet.
-- Graphics: it needs WebGL2; NVIDIA and AMD on Windows and Mali on phones work.
-- Internet in the phone, through wasmdroid's relay: TCP to web ports only (no UDP), up to 3 MB/s per visitor.
-  Through a private relay: no speed cap, UDP too.
-- The private relay's script runs on computers only. On a phone, use a Wisp server of your own behind HTTPS.
-- The private relay on Windows (`relay.ps1` and the Windows programs) is built but not yet tried on a Windows PC.
-- Share needs the two browsers to connect directly. Some networks block that, such as phone networks, offices and
-  hotels: download a copy and send the file instead.
-- Files: Add files takes files, not folders. One save from Get files is up to 1 GB.
-- arm64 apps only.
-- Several phones: at most 8 in one browser. The local network between them stays inside that browser: no other browser
-  or computer reaches it, and it has no IPv6.
-- adb works only from the computer that runs the relay, and with the phone's tab open.
-- Phones saved on v10 continue on /v10/; the page offers it.
+- Chrome, Edge, Firefox atau Opera di komputer, atau Chrome di HP Android. Brave bisa setelah Shields dimatikan untuk situs ini (halaman memberi tahu pengguna Brave apa yang harus diubah). Halaman memeriksa fitur yang dibutuhkan (JSPI, WebGL2), bukan nama browser.
+- HP memakai memori 2048 MB, dengan 4 atau 8 CPU. Memori browser sendiri ditambahkan di atasnya.
+- Belum ada iPhone atau iPad.
+- Grafis: butuh WebGL2; NVIDIA dan AMD di Windows dan Mali di HP bisa.
+- Internet di HP, melalui relay VimeDroid: TCP ke port web saja (tanpa UDP), hingga 3 MB/s per pengunjung. Melalui relay pribadi: tanpa batas kecepatan, UDP juga.
+- Skrip relay pribadi berjalan di komputer saja. Di HP, pakai server Wisp kamu sendiri di belakang HTTPS.
+- Relay pribadi di Windows (`relay.ps1` dan program-program Windows) sudah dibangun tapi belum dicoba di PC Windows.
+- Bagikan butuh kedua browser terhubung langsung. Beberapa jaringan memblokir itu, seperti jaringan HP, kantor, dan hotel: unduh salinan dan kirim berkasnya saja.
+- Berkas: Tambah berkas menerima berkas, bukan folder. Satu simpanan dari Ambil berkas maksimal 1 GB.
+- Hanya aplikasi arm64.
+- Beberapa HP: maksimal 8 dalam satu browser. Jaringan lokal di antara HP tetap di dalam browser itu: tidak ada browser atau komputer lain yang menjangkaunya, dan tidak ada IPv6.
+- adb hanya bisa dari komputer yang menjalankan relay, dan saat tab HP terbuka.
+- HP yang disimpan di v10 berlanjut di /v10/; halaman menawarkannya.
 
-## Run it locally
+## Jalankan secara lokal
 
-wasmdroid also runs on your own computer, from the files of a GitHub release.
+VimeDroid juga berjalan di komputermu sendiri, dari berkas-berkas rilis GitHub.
 
-You need Node.js 22 or later, about 1.4 GB of free disk (2.2 GB with every phone), and Chrome, Edge, Firefox or Opera.
+Kamu butuh Node.js 22 atau lebih baru, sekitar 1,4 GB ruang disk kosong (2,2 GB dengan semua HP), dan Chrome, Edge, Firefox atau Opera.
 
 ```
-git clone https://github.com/Aditya1404Sal/wasmdroid
-cd wasmdroid
+git clone https://github.com/vimehub/vimedroid
+cd vimedroid
 node local/run.mjs
 ```
 
-Then open http://127.0.0.1:8497. Ctrl+C stops it.
+Lalu buka http://127.0.0.1:8497. Ctrl+C menghentikannya.
 
-- The local run serves Android 17 only.
-- The first run downloads the page, the Android image and the phone for 1080 with 4 CPUs (about 1.3 GB) into
-  `local-data/`, and checks each file's SHA-256. Later runs download nothing.
-- The other phones (1440, 8 CPUs) download when you pick them in the page. `node local/run.mjs --all` downloads them
-  all at once.
-- Only the computer that runs it can open the page: the page needs a secure connection, and without HTTPS a browser
-  gives one only to 127.0.0.1. On a phone, use https://wasmdroid.dev.
-- The phone's internet goes through your own connection, with no speed cap: the local server is its relay
-  (`ws://127.0.0.1:8497/wisp/`), so there is no private relay to run. It carries TCP (no UDP) to public addresses
-  only, never to your own network.
-- The page has no human check and no Share.
+- Jalankan lokal hanya menyajikan Android 17.
+- Saat pertama dijalankan, halaman, image Android, dan HP untuk 1080 dengan 4 CPU (sekitar 1,3 GB) diunduh ke `local-data/`, dan setiap berkas diperiksa SHA-256-nya. Jalankan berikutnya tidak mengunduh apa pun.
+- HP lain (1440, 8 CPU) diunduh saat kamu memilihnya di halaman. `node local/run.mjs --all` mengunduh semuanya sekaligus.
+- Hanya komputer yang menjalankannya bisa membuka halaman: halaman butuh koneksi aman, dan tanpa HTTPS browser hanya memberikannya ke 127.0.0.1. Di HP, pakai https://vimedroid.dev.
+- Internet HP lewat koneksimu sendiri, tanpa batas kecepatan: server lokal adalah relay-nya (`ws://127.0.0.1:8497/wisp/`), jadi tidak ada relay pribadi yang perlu dijalankan. Relay itu membawa TCP (tanpa UDP) ke alamat publik saja, tidak pernah ke jaringanmu sendiri.
+- Halaman tidak punya pemeriksaan manusia dan tidak ada Bagikan.
 
-To build the page, the image or the phones yourself, see [Build and deploy](#build-and-deploy-outline).
+Untuk membangun halaman, image, atau HP sendiri, lihat [Build dan deploy](#build-dan-deploy-garis-besar).
 
-## Repo layout
+## Tata letak repo
 
 ```
-unkernel/   git submodule: the Android port of unkernel (branch wasmdroid/v3)
-worker/     the Cloudflare Worker that serves the private bucket (worker.mjs, its tests, file-bucket.mjs, wrangler.jsonc)
-            and Share's rooms (share-room.mjs, a Durable Object)
-site/       build-site.sh builds the page from ./unkernel as one release; assemble-site.mjs puts it in site/dist
-            (git-ignored) beside the kept releases; check-remap.mjs (the image's chunk map) and site-keep.test.mjs
-relay/      the private relay: relay.sh and relay.ps1 (served at /relay.sh and /relay.ps1), the Go program they fetch from
-            /relay/ (wasmdroid-relay, a Wisp server on 127.0.0.1), build.sh and their tests; see relay/README.md
-local/      local.sh and serve-local.mjs: a local stand-in for the Worker, the bucket and Turnstile; run.mjs (Run it
-            locally), wisp.mjs (its relay) and make-release.mjs (its release's files, listed in release.json)
-deploy/     r2-put.mjs (upload to R2), wr.sh (wrangler with the token), secrets.sh, upload.sh, smoke.sh
+unkernel/   git submodule: port Android dari unkernel (branch wasmdroid/v3)
+worker/     Cloudflare Worker yang menyajikan bucket pribadi (worker.mjs, tesnya, file-bucket.mjs, wrangler.jsonc)
+            dan ruangan Bagikan (share-room.mjs, Durable Object)
+site/       build-site.sh membangun halaman dari ./unkernel sebagai satu rilis; assemble-site.mjs menaruhnya di site/dist
+            (diabaikan git) di samping rilis-rilis yang dipertahankan; check-remap.mjs (peta chunk image) dan site-keep.test.mjs
+relay/      relay pribadi: relay.sh dan relay.ps1 (disajikan di /relay.sh dan /relay.ps1), program Go yang mereka ambil dari
+            /relay/ (vimedroid-relay, server Wisp di 127.0.0.1), build.sh dan tesnya; lihat relay/README.md
+local/      local.sh dan serve-local.mjs: pengganti lokal untuk Worker, bucket, dan Turnstile; run.mjs (Jalankan secara
+            lokal), wisp.mjs (relay-nya) dan make-release.mjs (berkas-berkas rilisnya, terdaftar di release.json)
+deploy/     r2-put.mjs (unggah ke R2), wr.sh (wrangler dengan token), secrets.sh, upload.sh, smoke.sh
 ```
 
-## Build and deploy (outline)
+## Build dan deploy (garis besar)
 
-Clone with `git clone --recurse-submodules`. The site needs inputs that are built with the fork's `guest/` and `kernel/`
-tooling (see `unkernel/guest/README.md`, "The android image"): the Android kernel bundle, the image folder
-(`android.erofs` and `android.id`), the default kernel, the distros folder and the GL build. The scripts read them
-from environment variables:
+Clone dengan `git clone --recurse-submodules`. Situs butuh input yang dibangun dengan perkakas `guest/` dan `kernel/` dari fork (lihat `unkernel/guest/README.md`, "The android image"): bundle kernel Android, folder image (`android.erofs` dan `android.id`), kernel default, folder distros, dan build GL. Skrip membacanya dari variabel lingkungan:
 
-| Variable | What it is | Default |
+| Variabel | Keterangan | Default |
 | --- | --- | --- |
-| `WASMDROID_ANDROID_KERNEL` | the built Android kernel bundle (`android-wasmdroid.wasm`) | required |
-| `WASMDROID_ANDROID_KERNEL_SHA256` | the sha256 that bundle must have | the line in `site/android-kernel.sha256` |
-| `WASMDROID_IMAGE_DIR` | folder with `android.erofs` and `android.id` | required (local server: `./image`) |
-| `KW_KERNEL` | the default kernel bundle (`default.wasm`) | required |
-| `KW_DISTROS` | the distros folder | required |
-| `KW_GL` | the GL build folder | required |
-| `WASMDROID_UNKERNEL` | the unkernel tree | `./unkernel` |
-| `TURNSTILE_KEY` | the public Turnstile site key for a deploy build | Cloudflare's test key |
-| `KW_WISP` | the page's Wisp server, the site's own `/wisp/` route (e.g. `wss://wasmdroid.dev/wisp/`) | none: no internet |
-| `RELAY_BIN_DIR` | the relay programs and their `SHA256SUMS` (`relay/build.sh OUT`); the scripts must pin these sums | required |
-| `DISTRO_URL` | the image's path on the site (a deploy names it by image id) | `/files/distros/android.erofs` |
-| `SITE_DIR` | where the site is assembled | `site/dist` |
-| `BUILD_LOG` | the build log | `logs/build-site.log` |
-| `PREV_SITE` | the previous deploy folder, whose kept releases stay in the site (see Releases below) | none: only this release |
-| `RELEASE_DATE` | the release's day in `releases.json` (`YYYY-MM-DD`) | today (UTC); a rebuild of a kept release keeps its day |
-| `REMAP_JSON` | the served image's chunk map, which the built page must carry | `$WASMDROID_IMAGE_DIR/android.erofs.remap.json` when it exists |
-| `SET_DIR` | the snapshot sets: `<resolution>/<look>/home.kwsnap.gz` and `data.kwsparse.gz` | `./set` |
-| `SET_PREFIX` | the sets' path in the bucket and on the site (`upload.sh`, `smoke.sh`); the page reads its sets under `lineage/v6`, so set `SET_PREFIX=lineage/v6` | `lineage/v5` |
-| `IMAGE_FILE` | local server: the image file | `$WASMDROID_IMAGE_DIR/android.erofs` |
-| `PORT` | local server port | `8497` |
-| `STOP`, `DELAY_MS`, `COOKIE_MAX_AGE`, `READ_LOG` | local server test knobs (daily-stop answer, delay, cookie age, read log file) | off |
-| `WRANGLER_BIN` | the wrangler executable | `wrangler` on PATH |
+| `WASMDROID_ANDROID_KERNEL` | bundle kernel Android yang sudah dibangun (`android-wasmdroid.wasm`) | wajib |
+| `WASMDROID_ANDROID_KERNEL_SHA256` | sha256 yang harus dimiliki bundle itu | baris dalam `site/android-kernel.sha256` |
+| `WASMDROID_IMAGE_DIR` | folder berisi `android.erofs` dan `android.id` | wajib (server lokal: `./image`) |
+| `KW_KERNEL` | bundle kernel default (`default.wasm`) | wajib |
+| `KW_DISTROS` | folder distros | wajib |
+| `KW_GL` | folder build GL | wajib |
+| `WASMDROID_UNKERNEL` | tree unkernel | `./unkernel` |
+| `TURNSTILE_KEY` | kunci situs Turnstile publik untuk build deploy | kunci tes Cloudflare |
+| `KW_WISP` | server Wisp halaman, rute `/wisp/` situs sendiri (mis. `wss://vimedroid.dev/wisp/`) | tidak ada: tanpa internet |
+| `RELAY_BIN_DIR` | program relay dan `SHA256SUMS`-nya (`relay/build.sh OUT`); skrip harus menyematkan jumlah itu | wajib |
+| `DISTRO_URL` | path image di situs (deploy menamainya dengan id image) | `/files/distros/android.erofs` |
+| `SITE_DIR` | tempat situs dirakit | `site/dist` |
+| `BUILD_LOG` | log build | `logs/build-site.log` |
+| `PREV_SITE` | folder deploy sebelumnya, yang rilis-rilisnya tetap di situs (lihat Rilis di bawah) | tidak ada: hanya rilis ini |
+| `RELEASE_DATE` | hari rilis di `releases.json` (`YYYY-MM-DD`) | hari ini (UTC); build ulang rilis yang dipertahankan mempertahankan harinya |
+| `REMAP_JSON` | peta chunk image yang disajikan, yang harus dibawa halaman yang dibangun | `$WASMDROID_IMAGE_DIR/android.erofs.remap.json` bila ada |
+| `SET_DIR` | set snapshot: `<resolusi>/<tampilan>/home.kwsnap.gz` dan `data.kwsparse.gz` | `./set` |
+| `SET_PREFIX` | path set di bucket dan di situs (`upload.sh`, `smoke.sh`); halaman membaca set-nya di bawah `lineage/v6`, jadi atur `SET_PREFIX=lineage/v6` | `lineage/v5` |
+| `IMAGE_FILE` | server lokal: berkas image | `$WASMDROID_IMAGE_DIR/android.erofs` |
+| `PORT` | port server lokal | `8497` |
+| `STOP`, `DELAY_MS`, `COOKIE_MAX_AGE`, `READ_LOG` | kenop tes server lokal (jawaban berhenti harian, jeda, umur cookie, baca berkas log) | mati |
+| `WRANGLER_BIN` | executable wrangler | `wrangler` di PATH |
 
-1. `relay/build.sh OUT` builds the local relay's programs (Go 1.26.4) into a folder outside the repo: `RELAY_BIN_DIR`.
-2. `site/build-site.sh` builds the page and assembles `site/dist` (see Releases below), with the relay's scripts at
-   `/relay.sh` and `/relay.ps1` and its programs under `/relay/`.
-3. `local/local.sh up` serves it locally on 127.0.0.1 (with `SET_DIR` and `WASMDROID_IMAGE_DIR` set).
-4. `deploy/upload.sh` uploads the image and the snapshot sets to R2.
-5. `deploy/secrets.sh worker/wrangler.jsonc` sets the Worker's secrets (`WISP_KEY` too when `WISP_KEY_FILE` names
-   the Wisp server's key file), then `deploy/wr.sh deploy`.
-6. `deploy/smoke.sh <base URL> <image path>` checks the deployed site from outside.
+1. `relay/build.sh OUT` membangun program relay lokal (Go 1.26.4) ke folder di luar repo: `RELAY_BIN_DIR`.
+2. `site/build-site.sh` membangun halaman dan merakit `site/dist` (lihat Rilis di bawah), dengan skrip relay di `/relay.sh` dan `/relay.ps1` dan programnya di bawah `/relay/`.
+3. `local/local.sh up` menyajikannya secara lokal di 127.0.0.1 (dengan `SET_DIR` dan `WASMDROID_IMAGE_DIR` diatur).
+4. `deploy/upload.sh` mengunggah image dan set snapshot ke R2.
+5. `deploy/secrets.sh worker/wrangler.jsonc` mengatur secret Worker (`WISP_KEY` juga bila `WISP_KEY_FILE` menyebut berkas kunci server Wisp), lalu `deploy/wr.sh deploy`.
+6. `deploy/smoke.sh <URL dasar> <path image>` memeriksa situs yang sudah di-deploy dari luar.
 
-Releases: each release of the page is a folder of the site. Its id is `RELEASE` in `unkernel/web/src/releases.ts`;
-`site/build-site.sh` builds the page for `/<id>/` and puts it, what it loads and the kernel in `site/dist/<id>/`. `/` is
-a copy of the latest release's page, and `/releases.json` lists the kept releases, latest last, with the build each one
-runs. A saved phone continues only on a page of its own build, so a deploy keeps the earlier releases: `PREV_SITE` is
-the previous deploy folder (apart from `SITE_DIR`: neither may hold the other), and each release its `releases.json`
-lists is copied from it. A rebuild of a listed release (a page-only fix) must have the same build and memory; it keeps
-that release's old files, which tabs opened before the deploy still load, and its day, unless `RELEASE_DATE` gives
-one. Without `PREV_SITE` the site holds only this release. With `REMAP_JSON` the build fails unless the page carries
-that chunk map. After the assembly the script checks that `releases.json` names this build and that `/` loads the
-latest release's files. `node --test site/site-keep.test.mjs` tests the assembly and the chunk map check.
+Rilis: setiap rilis halaman adalah folder situs. Id-nya adalah `RELEASE` di `unkernel/web/src/releases.ts`; `site/build-site.sh` membangun halaman untuk `/<id>/` dan menaruhnya, apa yang dimuatnya, dan kernel di `site/dist/<id>/`. `/` adalah salinan halaman rilis terbaru, dan `/releases.json` mencantumkan rilis-rilis yang dipertahankan, yang terbaru terakhir, dengan build yang dijalankan masing-masing. HP tersimpan hanya berlanjut di halaman dari build-nya sendiri, jadi deploy mempertahankan rilis-rilis sebelumnya: `PREV_SITE` adalah folder deploy sebelumnya (terpisah dari `SITE_DIR`: keduanya tidak boleh saling memuat), dan setiap rilis yang dicantumkan `releases.json`-nya disalin dari folder itu. Build ulang rilis yang tercantum (perbaikan hanya-halaman) harus punya build dan memori yang sama; build itu mempertahankan berkas-berkas lamanya, yang masih dimuat tab yang dibuka sebelum deploy, dan harinya, kecuali `RELEASE_DATE` memberi hari lain. Tanpa `PREV_SITE` situs hanya memuat rilis ini. Dengan `REMAP_JSON` build gagal kecuali halaman membawa peta chunk itu. Setelah perakitan, skrip memeriksa bahwa `releases.json` menyebut build ini dan bahwa `/` memuat berkas-berkas rilis terbaru. `node --test site/site-keep.test.mjs` menguji perakitan dan pemeriksaan peta chunk.
 
-For a Run it locally release, build the page with `KW_WASMDROID_LOCAL=1` (the page's texts for a local run),
-the phones' manifests in `unkernel/web/public/lineage/v6/`, `KW_WISP=ws://127.0.0.1:8497/wisp/` and `DISTRO_URL`
-naming the image by the first 16 hex digits of its SHA-256 (`/files/distros/android-<16 hex digits>.erofs`). Then
-`node local/make-release.mjs --tag TAG --site SITE --image FILE --sets SETS --out OUT` puts the release's files and
-their `SHA256SUMS` in `OUT` (the page without the private relay's files) and writes `local/release.json`.
-`node --test local/*.test.mjs` tests the local run's relay (`local/wisp.mjs`).
+Untuk rilis Jalankan secara lokal, bangun halaman dengan `KW_WASMDROID_LOCAL=1` (teks halaman untuk jalankan lokal), manifes HP di `unkernel/web/public/lineage/v6/`, `KW_WISP=ws://127.0.0.1:8497/wisp/` dan `DISTRO_URL` yang menamai image dengan 16 digit hex pertama dari SHA-256-nya (`/files/distros/android-<16 digit hex>.erofs`). Lalu `node local/make-release.mjs --tag TAG --site SITE --image FILE --sets SETS --out OUT` menaruh berkas-berkas rilis dan `SHA256SUMS`-nya di `OUT` (halaman tanpa berkas relay pribadi) dan menulis `local/release.json`. `node --test local/*.test.mjs` menguji relay jalankan lokal (`local/wisp.mjs`).
 
-The deploy scripts read the Cloudflare token, account id, R2 keys and Turnstile secret from
-`~/.config/wasmdroid/cloudflare.env` and never print them. The snapshot sets are made with test tools that are not in
-this repo yet.
+Skrip deploy membaca token Cloudflare, id akun, kunci R2, dan secret Turnstile dari `~/.config/wasmdroid/cloudflare.env` dan tidak pernah mencetaknya. Set snapshot dibuat dengan perkakas tes yang belum ada di repo ini.
 
-The internet: the Worker's `/wisp/` route takes the page's WebSocket only with the session cookie and the site's own
-Origin, then passes it to the Wisp server (`https://wisp.wasmdroid.dev/wisp/` in `worker/worker.mjs`) with the
-`X-Wisp-Key` header and the visitor's address in `X-Real-IP` (IPv6 by /64). The Wisp server itself is not in this
-repo: wisp-server-python behind Caddy, which checks the key; per-visitor limits, no UDP, and a firewall that lets it
-reach only public addresses on web ports.
+Internet: rute `/wisp/` Worker menerima WebSocket halaman hanya dengan cookie sesi dan Origin situs sendiri, lalu meneruskannya ke server Wisp (`https://wisp.vimedroid.dev/wisp/` di `worker/worker.mjs`) dengan header `X-Wisp-Key` dan alamat pengunjung di `X-Real-IP` (IPv6 per /64). Server Wisp sendiri tidak ada di repo ini: wisp-server-python di belakang Caddy, yang memeriksa kunci; batas per pengunjung, tanpa UDP, dan firewall yang hanya membiarkannya menjangkau alamat publik di port web.
 
-A private relay: `relay/` is a small Wisp server for one's own computer, so the phone's internet goes through that
-computer's connection (TCP and UDP, no per-visitor limit). `curl -fsSL https://wasmdroid.dev/relay.sh | sh` (or
-`irm https://wasmdroid.dev/relay.ps1 | iex` on Windows) fetches the program for that computer, checks its SHA-256 and
-runs it on 127.0.0.1; it takes wasmdroid's page only and refuses that computer and its local network. Nothing to
-install first: no Python.
+Relay pribadi: `relay/` adalah server Wisp kecil untuk komputer sendiri, jadi internet HP lewat koneksi komputer itu (TCP dan UDP, tanpa batas per pengunjung). `curl -fsSL https://vimedroid.dev/relay.sh | sh` (atau `irm https://vimedroid.dev/relay.ps1 | iex` di Windows) mengambil program untuk komputer itu, memeriksa SHA-256-nya, dan menjalankannya di 127.0.0.1; program itu hanya menerima halaman VimeDroid dan menolak komputer itu beserta jaringan lokalnya. Tidak ada yang perlu diinstal dulu: tanpa Python.
 
-## License
+## Lisensi
 
-MIT for this repo (see `LICENSE`). The relay's programs also carry Go's standard library (BSD-3-Clause) and
-[github.com/coder/websocket](https://github.com/coder/websocket) (ISC): `relay/LICENSES.md`. The `unkernel` submodule
-keeps its own licenses: GPL-2.0-or-later unless a file says otherwise, GPL-2.0-only for the Linux kernel patches, and
-MIT for the JavaScript SDK and the page (`js/`, `web/`).
-The Android images that the site serves, one per Android version, hold LineageOS and six F-Droid apps (Calculator, Notes and File Manager from Fossify, Etar, Fennec F-Droid and Aurora Store) and microG, each under its own license. [Legal](https://wasmdroid.dev/legal) lists the sources of each version.
+MIT untuk repo ini (lihat `LICENSE`). Program-program relay juga membawa pustaka standar Go (BSD-3-Clause) dan [github.com/coder/websocket](https://github.com/coder/websocket) (ISC): `relay/LICENSES.md`. Submodule `unkernel` mempertahankan lisensinya sendiri: GPL-2.0-or-later kecuali bila ada berkas yang menyebut lain, GPL-2.0-only untuk patch kernel Linux, dan MIT untuk JavaScript SDK dan halaman (`js/`, `web/`).
+Image Android yang disajikan situs, satu per versi Android, memuat LineageOS dan enam aplikasi F-Droid (Kalkulator, Notes dan File Manager dari Fossify, Etar, Fennec F-Droid dan Aurora Store) serta microG, masing-masing di bawah lisensinya sendiri. [Legal](https://vimedroid.dev/legal) mencantumkan sumber tiap versi.
