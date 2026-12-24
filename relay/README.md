@@ -1,81 +1,49 @@
 <!-- SPDX-License-Identifier: MIT -->
 <!-- Copyright (C) 2026 Aditya Salunkhe -->
 
-# wasmdroid's local relay
+# Relay lokal VimeDroid
 
-The phone on wasmdroid.dev reaches the internet through a Wisp server (TCP and UDP over one WebSocket). wasmdroid runs
-one in Finland; this folder is the one you can run on your own computer instead, so the phone's traffic goes through
-your own connection. The page's relay guide gives the one-line commands:
+HP di vimedroid.dev menjangkau internet melalui server Wisp (TCP dan UDP lewat satu WebSocket). VimeDroid menjalankan satu server di Finlandia; folder ini adalah server yang bisa kamu jalankan di komputermu sendiri, supaya lalu lintas HP lewat koneksimu sendiri. Panduan relay di halaman memberi perintah satu baris:
 
 ```
-curl -fsSL https://wasmdroid.dev/relay.sh | sh        # macOS, Linux
-irm https://wasmdroid.dev/relay.ps1 | iex             # Windows (PowerShell 5.1 or newer)
+curl -fsSL https://vimedroid.dev/relay.sh | sh        # macOS, Linux
+irm https://vimedroid.dev/relay.ps1 | iex             # Windows (PowerShell 5.1 atau lebih baru)
 ```
 
-- `relay.sh`, `relay.ps1`: the scripts the site serves at `/relay.sh` and `/relay.ps1`. Each picks this computer's
-  program, fetches it from `https://wasmdroid.dev/relay/` into `~/.wasmdroid-relay` only when that folder does not hold
-  it yet, checks its SHA-256 against the one the script pins, and runs it. They need nothing but curl or PowerShell: no
-  Python, no administrator rights, nothing outside their folder.
-- `wasmdroid-relay` (the Go files here, module `wasmdroid-relay`): a Wisp v1 server on 127.0.0.1 only (port 6001, or
-  `WASMDROID_RELAY_PORT` through the scripts). It takes a WebSocket only from the page's origin
-  (`https://wasmdroid.dev`, or `WASMDROID_RELAY_ORIGIN`), and refuses connections to this computer, to its networks and
-  to the special address ranges (loopback, private, link-local, unique local, 100.64.0.0/10, multicast, reserved,
-  documentation, 6to4; the IPv4 address inside IPv4-mapped and NAT64 addresses), checked after the name lookup on the
-  address it connects to. It writes no log, prints the page's link once it listens, and stops on Ctrl+C. In a terminal
-  it shows a banner (the mascot, the wordmark and those lines in a box); with `NO_COLOR` set, `TERM=dumb`, or its output
-  in a pipe or a file, it prints the plain lines. So it does in a terminal narrower than 73 columns and in a Windows
-  console outside Windows Terminal; under 107 columns the banner has no mascot.
-- adb: the program also lets adb on this computer (Android Studio's included) reach the phone in a browser tab. With
-  adb allowed in the page's Debug panel, the tab opens a second WebSocket, on `/adb/` (protocol `wasmdroid-adb.1`, from
-  the page's origin only), and offers its phone number n (0 to 7, one per tab); while it does, the program listens on
-  127.0.0.1 port 15555 + 2n (`-adb-port` sets phone 0's; the others follow), so `adb connect 127.0.0.1:15555` reaches
-  phone 0. Nothing listens before a tab offers its phone, and the port closes when the tab withdraws it or closes. One
-  adb client per phone at a time; a phone another tab holds, or a port in use, is answered busy. At most 1 MiB per
-  connection goes to the tab before the tab confirms it has passed those bytes on to the phone. An adb client that
-  leaves 1 MiB of the phone's bytes unread for 5 seconds, or 16 MiB at all, is closed.
-- AI agent: `-agent-open` (or `WASMDROID_AGENT=open` for relay.sh and relay.ps1) lets an AI agent on this computer
-  open phones in new tabs of your default browser (`WASMDROID_BROWSER` names another: an app name on macOS, or a
-  program that takes the address). The relay writes `agent-<port>.token` (32 random bytes in hex, mode 0600) into its
-  folder at its start and removes it at its end; the agent's program (`wasmdroid-relay mcp`, set up by agent.sh or
-  agent.ps1) needs it for `/agent/open` (no Origin header, Host 127.0.0.1, `Authorization: Bearer`). Each tab it opens
-  checks in on `/agent/` (protocol `wasmdroid-agent.1`, from the page's origin only) with a single-use id that lives
-  two minutes. If the relay runs on another port than 6001, set `WASMDROID_RELAY_PORT` to it when you run agent.sh or
-  agent.ps1, so that the agent's entry reaches it. The relay writes nothing else to disk.
-- `build.sh`: the build of the six programs the scripts fetch, and their `SHA256SUMS`.
-- `scripts.test.mjs`: the scripts' checks (Node, no dependencies); `go test ./...`: the program's.
+- `relay.sh`, `relay.ps1`: skrip yang disajikan situs di `/relay.sh` dan `/relay.ps1`. Masing-masing memilih program untuk komputer ini, mengambilnya dari `https://vimedroid.dev/relay/` ke `~/.vimedroid-relay` hanya bila folder itu belum memegangnya, memeriksa SHA-256-nya dengan yang disematkan skrip, dan menjalankannya. Skrip hanya butuh curl atau PowerShell: tanpa Python, tanpa hak administrator, tanpa apa pun di luar foldernya.
+- `vimedroid-relay` (berkas-berkas Go di sini, modul `wasmdroid-relay`): server Wisp v1 hanya di 127.0.0.1 (port 6001, atau `WASMDROID_RELAY_PORT` melalui skrip). Server hanya menerima WebSocket dari origin halaman (`https://vimedroid.dev`, atau `WASMDROID_RELAY_ORIGIN`), dan menolak koneksi ke komputer ini, ke jaringannya, dan ke rentang alamat khusus (loopback, privat, link-local, unique local, 100.64.0.0/10, multicast, reserved, dokumentasi, 6to4; alamat IPv4 di dalam alamat IPv4-mapped dan NAT64), yang diperiksa setelah pencarian nama pada alamat yang dihubungi. Server tidak menulis log, mencetak tautan halaman sekali saat mendengarkan, dan berhenti saat Ctrl+C. Di terminal, server menampilkan banner (maskot, wordmark, dan baris-baris itu dalam kotak); dengan `NO_COLOR`, `TERM=dumb`, atau keluarannya di pipe atau berkas, server mencetak baris biasa. Begitu juga di terminal yang lebih sempit dari 73 kolom dan di konsol Windows di luar Windows Terminal; di bawah 107 kolom banner tidak punya maskot.
+- adb: program ini juga membiarkan adb di komputer ini (termasuk dari Android Studio) menjangkau HP di tab browser. Dengan adb diizinkan di panel Debug halaman, tab membuka WebSocket kedua, di `/adb/` (protokol `wasmdroid-adb.1`, hanya dari origin halaman), dan menawarkan nomor HP n (0 sampai 7, satu per tab); selama tab menawarkan, program mendengarkan di port 127.0.0.1 15555 + 2n (`-adb-port` mengatur HP 0; HP lain mengikutinya), jadi `adb connect 127.0.0.1:15555` menjangkau HP 0. Tidak ada yang mendengarkan sebelum tab menawarkan HP-nya, dan port menutup saat tab menariknya atau menutup. Satu klien adb per HP dalam satu waktu; HP yang dipegang tab lain, atau port yang dipakai, dijawab sibuk. Paling banyak 1 MiB per koneksi diteruskan ke tab sebelum tab memastikan sudah meneruskan byte-byte itu ke HP. Klien adb yang membiarkan 1 MiB byte HP tidak dibaca selama 5 detik, atau 16 MiB sama sekali, ditutup.
+- Agen AI: `-agent-open` (atau `WASMDROID_AGENT=open` untuk relay.sh dan relay.ps1) membiarkan agen AI di komputer ini membuka HP di tab baru browser default kamu (`WASMDROID_BROWSER` menyebut yang lain: nama aplikasi di macOS, atau program yang menerima alamat). Relay menulis `agent-<port>.token` (32 byte acak dalam hex, mode 0600) ke foldernya saat mulai dan menghapusnya saat berhenti; program agen (`vimedroid-relay mcp`, diatur oleh agent.sh atau agent.ps1) membutuhkannya untuk `/agent/open` (tanpa header Origin, Host 127.0.0.1, `Authorization: Bearer`). Setiap tab yang dibuka check-in di `/agent/` (protokol `wasmdroid-agent.1`, hanya dari origin halaman) dengan id sekali pakai yang hidup dua menit. Bila relay berjalan di port selain 6001, atur `WASMDROID_RELAY_PORT` ke port itu saat menjalankan agent.sh atau agent.ps1, supaya entri agen menjangkaunya. Relay tidak menulis apa pun lagi ke disk.
+- `build.sh`: build enam program yang diambil skrip, dan `SHA256SUMS`-nya.
+- `scripts.test.mjs`: pemeriksaan skrip (Node, tanpa dependensi); `go test ./...`: programnya.
+
+> **Catatan penamaan:** nama biner program (`wasmdroid-relay-*`) dan pin SHA-256 di `relay.sh`/`relay.ps1` masih memakai nama lama, karena harus cocok dengan biner yang sudah di-build. Pesan dan dokumentasi program sudah memakai nama VimeDroid. Nama biner akan ikut berubah saat relay di-build ulang (lihat [Build](#build)).
 
 ## Build
 
-With Go 1.26.4 (`build.sh` asks for exactly that version, so that the bytes match):
+Dengan Go 1.26.4 (`build.sh` meminta tepat versi itu, supaya byte-nya cocok):
 
 ```
-relay/build.sh /path/outside/the/repo
+relay/build.sh /path/di/luar/repo
 ```
 
-It writes `wasmdroid-relay-{darwin,linux}-{amd64,arm64}`, `wasmdroid-relay-windows-{amd64,arm64}.exe` and
-`SHA256SUMS`. The build is reproducible: no cgo, no file paths, no build id and no version-control stamp in the
-programs, so the same source and the same Go give the same bytes. After a change to the program, paste the new
-`SHA256SUMS` into both scripts (relay.sh's `SUMS`, relay.ps1's `$Sums`). The site's assembly (`site/build-site.sh`,
-`RELAY_BIN_DIR`) refuses programs whose sums differ from the scripts' pins.
+Perintah itu menulis `wasmdroid-relay-{darwin,linux}-{amd64,arm64}`, `wasmdroid-relay-windows-{amd64,arm64}.exe` dan `SHA256SUMS`. Build bersifat reproducible: tanpa cgo, tanpa path berkas, tanpa build id dan tanpa stempel version-control di dalam program, jadi sumber dan Go yang sama menghasilkan byte yang sama. Setelah ada perubahan pada program, tempel `SHA256SUMS` yang baru ke kedua skrip (`SUMS` di relay.sh, `$Sums` di relay.ps1). Perakitan situs (`site/build-site.sh`, `RELAY_BIN_DIR`) menolak program yang jumlahnya berbeda dari pin skrip.
 
-## Check the SHA-256s
+## Periksa SHA-256
 
-Build it yourself and compare your `SHA256SUMS` with the lines in `relay.sh` (or `relay.ps1`), or check what the site
-serves, for example on a Mac with Apple silicon:
+Bangun sendiri dan bandingkan `SHA256SUMS` kamu dengan baris di `relay.sh` (atau `relay.ps1`), atau periksa apa yang disajikan situs, misalnya di Mac dengan Apple silicon:
 
 ```
-curl -fsSL https://wasmdroid.dev/relay/wasmdroid-relay-darwin-arm64 | shasum -a 256
+curl -fsSL https://vimedroid.dev/relay/wasmdroid-relay-darwin-arm64 | shasum -a 256
 ```
 
-## Tests
+## Tes
 
 ```
 cd relay && go test ./...
-UNKERNEL_DIR=<the unkernel tree> RELAY_BIN_DIR=<build.sh's folder> node --test relay/scripts.test.mjs
+UNKERNEL_DIR=<tree unkernel> RELAY_BIN_DIR=<folder build.sh> node --test relay/scripts.test.mjs
 ```
 
-## Licenses
+## Lisensi
 
-MIT. The programs also carry Go's standard library (BSD-3-Clause) and
-[github.com/coder/websocket](https://github.com/coder/websocket) (ISC); `LICENSES.md` has the three texts, and
-`wasmdroid-relay -licenses` prints them.
+MIT. Program-program ini juga membawa pustaka standar Go (BSD-3-Clause) dan [github.com/coder/websocket](https://github.com/coder/websocket) (ISC); `LICENSES.md` berisi ketiga teks itu, dan `vimedroid-relay -licenses` mencetaknya.
