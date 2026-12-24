@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Aditya Salunkhe
 
-// wasmdroid-relay is wasmdroid's local relay: a Wisp v1 server on 127.0.0.1 that takes WebSockets from one page origin
+// vimedroid-relay is VimeDroid's local relay: a Wisp v1 server on 127.0.0.1 that takes WebSockets from one page origin
 // only and refuses connections to this computer, its networks and the special address ranges (policy.go). relay.sh
 // and relay.ps1 fetch it, check its SHA-256 and run it. On /adb/ it opens adb's port for a page's phone while the page
 // offers it (adb.go).
 //
-//	wasmdroid-relay [-port 6001] [-adb-port 15555] [-origin https://wasmdroid.dev] [-agent-open]
+//	vimedroid-relay [-port 6001] [-adb-port 15555] [-origin https://vimedroid.dev] [-agent-open]
 //
 // -agent-open lets an AI agent on this computer open phones in new browser tabs (agentopen.go): its program proves
 // itself with the token file the relay writes at its start and removes at its end (token.go).
@@ -15,7 +15,7 @@
 //
 // The same program is an AI agent's MCP server on stdio (mcp.go), which its MCP client starts:
 //
-//	wasmdroid-relay mcp [-origin https://wasmdroid.dev] [-relay-port 6001]
+//	vimedroid-relay mcp [-origin https://vimedroid.dev] [-relay-port 6001]
 //
 // -relay-port, else WASMDROID_RELAY_PORT, is the port of the relay on this computer. It exits with 0 when stdin ends.
 package main
@@ -43,23 +43,23 @@ import (
 
 const (
 	defaultPort   = 6001
-	defaultOrigin = "https://wasmdroid.dev"
+	defaultOrigin = "https://vimedroid.dev"
 	exitInUse     = 3
 )
 
 // What it prints once it listens: the page's RELAY_SCRIPT_SAYS for the default origin and port. A terminal gets them in
 // the start-up banner's box (banner.go).
 const (
-	sayRuns    = "Your relay runs on this computer."
-	sayLink    = "Open this link to use it: %s/?wisp=ws://127.0.0.1:%d/"
-	sayAllow   = "Chrome may ask to let wasmdroid reach devices on your local network: allow it. Press Ctrl+C to stop the relay."
-	sayStopped = "The relay stopped."
-	sayAgent   = "Your AI agent may open phones in new tabs."
+	sayRuns    = "Relay kamu berjalan di komputer ini."
+	sayLink    = "Buka tautan ini untuk memakainya: %s/?wisp=ws://127.0.0.1:%d/"
+	sayAllow   = "Chrome mungkin meminta izin agar VimeDroid bisa menjangkau perangkat di jaringan lokal kamu: izinkan. Tekan Ctrl+C untuk menghentikan relay."
+	sayStopped = "Relay berhenti."
+	sayAgent   = "Agen AI kamu boleh membuka HP di tab baru."
 )
 
 // When the port is taken: the command that starts it on another port, from the page's own site.
 const (
-	sayInUse     = "Port %d on this computer is in use: is the relay already running in another window? Stop what uses the port, or choose another one: %s"
+	sayInUse     = "Port %d di komputer ini sedang dipakai: apakah relay sudah berjalan di jendela lain? Hentikan yang memakai port itu, atau pilih port lain: %s"
 	retryUnix    = "curl -fsSL %s/relay.sh | WASMDROID_RELAY_PORT=6002 sh"
 	retryWindows = "$env:WASMDROID_RELAY_PORT = '6002'; irm %s/relay.ps1 | iex"
 )
@@ -71,22 +71,22 @@ func main() {
 	if len(os.Args) > 1 && os.Args[1] == "mcp" {
 		os.Exit(mcpMain(os.Args[2:]))
 	}
-	port := flag.Int("port", defaultPort, "the port on 127.0.0.1 (1 to 65535)")
-	adbPort := flag.Int("adb-port", adbBasePort, "phone 0's adb port on 127.0.0.1; phone n's is this plus 2n")
-	origin := flag.String("origin", defaultOrigin, "the one page origin whose WebSockets it takes")
-	agentOpen := flag.Bool("agent-open", false, "let an AI agent on this computer open phones in new browser tabs")
-	showLicenses := flag.Bool("licenses", false, "print the licenses of the relay and of the code built into it")
+	port := flag.Int("port", defaultPort, "port di 127.0.0.1 (1 sampai 65535)")
+	adbPort := flag.Int("adb-port", adbBasePort, "port adb HP 0 di 127.0.0.1; HP ke-n portnya ini ditambah 2n")
+	origin := flag.String("origin", defaultOrigin, "satu origin halaman yang WebSocket-nya diterima")
+	agentOpen := flag.Bool("agent-open", false, "biarkan agen AI di komputer ini membuka HP di tab browser baru")
+	showLicenses := flag.Bool("licenses", false, "tampilkan lisensi relay dan kode yang ada di dalamnya")
 	flag.Parse()
 	if *showLicenses {
 		fmt.Print(licenses)
 		return
 	}
 	if flag.NArg() > 0 || *port < 1 || *port > 65535 {
-		fmt.Fprintln(os.Stderr, "wasmdroid-relay: give -port a number from 1 to 65535 (and no other arguments).")
+		fmt.Fprintln(os.Stderr, "vimedroid-relay: beri -port angka 1 sampai 65535 (dan tanpa argumen lain).")
 		os.Exit(2)
 	}
 	if last := 65535 - 2*(adbPhones-1); *adbPort < 1 || *adbPort > last {
-		fmt.Fprintf(os.Stderr, "wasmdroid-relay: give -adb-port a number from 1 to %d (phone %d's port is it plus %d).\n", last, adbPhones-1, 2*(adbPhones-1))
+		fmt.Fprintf(os.Stderr, "vimedroid-relay: beri -adb-port angka 1 sampai %d (port HP %d adalah angka itu ditambah %d).\n", last, adbPhones-1, 2*(adbPhones-1))
 		os.Exit(2)
 	}
 	o := normalizeOrigin(*origin)
@@ -96,14 +96,14 @@ func main() {
 			fmt.Fprintln(os.Stderr, inUseText(*port, o, runtime.GOOS))
 			os.Exit(exitInUse)
 		}
-		fmt.Fprintf(os.Stderr, "The relay could not listen on 127.0.0.1:%d: %v\n", *port, err)
+		fmt.Fprintf(os.Stderr, "Relay tidak bisa mendengarkan di 127.0.0.1:%d: %v\n", *port, err)
 		os.Exit(1)
 	}
 	s := newServer(o, *adbPort)
 	token, removeToken, err := writeToken(tokenDir(), *port)
 	if err != nil {
 		// The relay's own work does not need it: only an agent's program does.
-		fmt.Fprintf(os.Stderr, "The relay could not write its token file, so an AI agent's program cannot ask it to open phones: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Relay tidak bisa menulis berkas tokennya, jadi program agen AI tidak bisa memintanya membuka HP: %v\n", err)
 		token, removeToken = "", func() {}
 	}
 	s.agent = newAgentOpen(o, *port, *agentOpen, token, os.Stdout)
@@ -126,7 +126,7 @@ func main() {
 	os.Exit(code)
 }
 
-// mcpConfig is what `wasmdroid-relay mcp` takes: the site of its links and the port of the relay on this computer.
+// mcpConfig is what `vimedroid-relay mcp` takes: the site of its links and the port of the relay on this computer.
 type mcpConfig struct {
 	Origin    string
 	RelayPort int
@@ -134,31 +134,31 @@ type mcpConfig struct {
 
 // mcpFlags reads mcp's flags; what is wrong with them goes to stderr.
 func mcpFlags(args []string, getenv func(string) string, stderr io.Writer) (mcpConfig, error) {
-	fs := flag.NewFlagSet("wasmdroid-relay mcp", flag.ContinueOnError)
+	fs := flag.NewFlagSet("vimedroid-relay mcp", flag.ContinueOnError)
 	fs.SetOutput(stderr)
-	origin := fs.String("origin", defaultOrigin, "the site whose links connect_phone takes")
-	port := fs.Int("relay-port", defaultPort, "the port of the relay on this computer (else WASMDROID_RELAY_PORT)")
+	origin := fs.String("origin", defaultOrigin, "situs yang tautannya dipakai connect_phone")
+	port := fs.Int("relay-port", defaultPort, "port relay di komputer ini (atau WASMDROID_RELAY_PORT)")
 	if err := fs.Parse(args); err != nil {
 		return mcpConfig{}, err
 	}
 	bad := func(why string) (mcpConfig, error) {
-		fmt.Fprintf(stderr, "wasmdroid-relay mcp: %s.\n", why)
+		fmt.Fprintf(stderr, "vimedroid-relay mcp: %s.\n", why)
 		return mcpConfig{}, errors.New(why)
 	}
 	if fs.NArg() > 0 {
-		return bad("it takes -origin and -relay-port only, and no other arguments")
+		return bad("hanya menerima -origin dan -relay-port, tanpa argumen lain")
 	}
 	given := false
 	fs.Visit(func(f *flag.Flag) { given = given || f.Name == "relay-port" })
 	if env := getenv("WASMDROID_RELAY_PORT"); !given && env != "" {
 		n, err := strconv.Atoi(env)
 		if err != nil || n < 1 || n > 65535 {
-			return bad("give WASMDROID_RELAY_PORT a number from 1 to 65535")
+			return bad("beri WASMDROID_RELAY_PORT angka 1 sampai 65535")
 		}
 		*port = n
 	}
 	if *port < 1 || *port > 65535 {
-		return bad("give -relay-port a number from 1 to 65535")
+		return bad("beri -relay-port angka 1 sampai 65535")
 	}
 	return mcpConfig{Origin: normalizeOrigin(*origin), RelayPort: *port}, nil
 }
@@ -203,7 +203,7 @@ func mcpMain(args []string) int {
 	default:
 	}
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "wasmdroid-relay mcp: %v\n", err)
+		fmt.Fprintf(os.Stderr, "vimedroid-relay mcp: %v\n", err)
 		return 1
 	}
 	return 0
@@ -255,7 +255,7 @@ func run(ln net.Listener, out io.Writer, r server, port int, sig <-chan os.Signa
 		}
 		return 1
 	case err := <-served:
-		fmt.Fprintf(os.Stderr, "The relay stopped: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Relay berhenti: %v\n", err)
 		return 1
 	}
 }
