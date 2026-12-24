@@ -1,25 +1,25 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 # Copyright (C) 2026 Aditya Salunkhe
-# wasmdroid's local relay, for macOS and Linux. It fetches wasmdroid-relay, one small open-source program (a Wisp
-# server, MIT: https://github.com/Aditya1404Sal/wasmdroid/tree/main/relay), into a folder of its own, checks its
-# SHA-256 and runs it on this computer only (127.0.0.1), so the phone on wasmdroid.dev reaches the internet through
-# your own connection. The relay serves wasmdroid's page only, refuses connections to this computer, to the private
-# addresses of your network and to other special ranges (the shared address space 100.64.0.0/10, multicast, reserved),
-# carries UDP (the phone's DNS and QUIC), writes no log, and stops on Ctrl+C.
+# Relay lokal VimeDroid, untuk macOS dan Linux. Skrip ini mengambil vimedroid-relay, satu program open-source kecil
+# (server Wisp, MIT: https://github.com/vimehub/vimedroid/tree/main/relay), ke foldernya sendiri, memeriksa
+# SHA-256-nya dan menjalankannya hanya di komputer ini (127.0.0.1), supaya HP di vimedroid.dev menjangkau internet
+# lewat koneksimu sendiri. Relay hanya melayani halaman VimeDroid, menolak koneksi ke komputer ini, ke alamat
+# privat jaringanmu dan ke rentang khusus lain (ruang alamat bersama 100.64.0.0/10, multicast, reserved),
+# membawa UDP (DNS dan QUIC HP), tidak menulis log, dan berhenti saat Ctrl+C.
 #
-#   curl -fsSL https://wasmdroid.dev/relay.sh | sh
+#   curl -fsSL https://vimedroid.dev/relay.sh | sh
 #
-# Needs nothing but curl; no sudo, nothing outside its folder (delete the folder to remove it). Its only network use is
-# the program's download from wasmdroid.dev when the folder does not hold it yet, and the program runs only if it has
-# the SHA-256 written below.
-# WASMDROID_RELAY_DIR: its folder (default ~/.wasmdroid-relay). WASMDROID_RELAY_PORT: its port (default 6001).
-# WASMDROID_RELAY_ORIGIN: the one page origin it serves (default https://wasmdroid.dev). WASMDROID_AGENT=open: your AI
-# agent may open phones in new tabs of your browser (agent.sh sets the agent up).
+# Hanya butuh curl; tanpa sudo, tanpa apa pun di luar foldernya (hapus folder untuk menghapusnya). Satu-satunya
+# pemakaian jaringan adalah unduhan program dari vimedroid.dev saat folder belum memegangnya, dan program hanya
+# berjalan bila SHA-256-nya cocok dengan yang tertulis di bawah.
+# WASMDROID_RELAY_DIR: foldernya (default ~/.vimedroid-relay). WASMDROID_RELAY_PORT: portnya (default 6001).
+# WASMDROID_RELAY_ORIGIN: satu origin halaman yang dilayani (default https://vimedroid.dev). WASMDROID_AGENT=open: agen AI
+# kamu boleh membuka HP di tab baru browser kamu (agent.sh mengatur agennya).
 
 PORT=${WASMDROID_RELAY_PORT:-6001}
-ORIGIN=${WASMDROID_RELAY_ORIGIN:-https://wasmdroid.dev}
-FROM=https://wasmdroid.dev/relay
+ORIGIN=${WASMDROID_RELAY_ORIGIN:-https://vimedroid.dev}
+FROM=https://vimedroid.dev/relay
 
 # Each system's program and its SHA-256: SHA256SUMS of relay/build.sh, as is (relay.ps1 holds the same lines).
 SUMS='
@@ -67,39 +67,39 @@ main() {
 	Darwin/x86_64) name=wasmdroid-relay-darwin-amd64 ;;
 	Linux/x86_64) name=wasmdroid-relay-linux-amd64 ;;
 	Linux/aarch64 | Linux/arm64) name=wasmdroid-relay-linux-arm64 ;;
-	*) fail "The relay runs on macOS and on Linux with a 64-bit Intel, AMD or ARM processor; this computer is $os $arch. On Windows, run in PowerShell: irm https://wasmdroid.dev/relay.ps1 | iex" ;;
+	*) fail "Relay berjalan di macOS dan di Linux dengan prosesor Intel, AMD atau ARM 64-bit; komputer ini $os $arch. Di Windows, jalankan di PowerShell: irm https://vimedroid.dev/relay.ps1 | iex" ;;
 	esac
 	tool=sha256sum
 	[ "$os" != Darwin ] || tool=shasum
-	command -v "$tool" >/dev/null 2>&1 || fail "The relay's check needs $tool, which this computer does not have. Install it (on Linux it comes with coreutils or busybox), then run this script again."
-	command -v curl >/dev/null 2>&1 || fail "The relay's download needs curl. Install it, then run this script again."
+	command -v "$tool" >/dev/null 2>&1 || fail "Pemeriksaan relay butuh $tool, yang tidak ada di komputer ini. Instal dulu (di Linux sudah ada di coreutils atau busybox), lalu jalankan skrip ini lagi."
+	command -v curl >/dev/null 2>&1 || fail "Unduhan relay butuh curl. Instal dulu, lalu jalankan skrip ini lagi."
 
 	sum=$(pinned "$name")
-	[ -n "$sum" ] || fail "This script names no relay for $name."
-	dir=${WASMDROID_RELAY_DIR:-$HOME/.wasmdroid-relay}
+	[ -n "$sum" ] || fail "Skrip ini tidak menyebut relay untuk $name."
+	dir=${WASMDROID_RELAY_DIR:-$HOME/.vimedroid-relay}
 	relay=$dir/$name
 	if [ "$(sha256 "$relay")" != "$sum" ]; then
-		say "Fetching wasmdroid's relay into $dir..."
-		mkdir -p "$dir" || fail "Could not make the folder $dir."
+		say "Mengambil relay VimeDroid ke $dir..."
+		mkdir -p "$dir" || fail "Tidak bisa membuat folder $dir."
 		rm -f "$relay.part"
 		if ! curl -fsSL --proto '=https' -o "$relay.part" "$FROM/$name"; then
 			rm -f "$relay.part"
-			fail "The download of the relay failed (see above). Check your internet connection, then run this script again."
+			fail "Unduhan relay gagal (lihat di atas). Periksa koneksi internet kamu, lalu jalankan skrip ini lagi."
 		fi
 		if [ "$(sha256 "$relay.part")" != "$sum" ]; then
 			rm -f "$relay.part"
-			fail "The relay from $FROM/$name is not the program this script names (its SHA-256 differs), so it was deleted without running. Run this script again later."
+			fail "Relay dari $FROM/$name bukan program yang disebut skrip ini (SHA-256-nya berbeda), jadi dihapus tanpa dijalankan. Jalankan skrip ini lagi nanti."
 		fi
-		chmod 755 "$relay.part" && mv -f "$relay.part" "$relay" || fail "Could not put the relay into $dir."
+		chmod 755 "$relay.part" && mv -f "$relay.part" "$relay" || fail "Tidak bisa menaruh relay ke $dir."
 	fi
-	# The fixed name that one line of an AI client's config can name on every computer (agent.sh makes the same link).
-	ln -sfn "$name" "$dir/wasmdroid-relay" 2>/dev/null || true
+	# Nama tetap yang bisa disebut satu baris konfigurasi klien AI di semua komputer (agent.sh membuat tautan yang sama).
+	ln -sfn "$name" "$dir/vimedroid-relay" 2>/dev/null || true
 	# WASMDROID_AGENT=open lets an AI agent on this computer open phones in new tabs.
 	open=
 	if [ "${WASMDROID_AGENT:-}" = open ]; then
 		open=-agent-open
 	fi
-	# The relay itself prints the link, and "The relay stopped." on Ctrl+C.
+	# Relay sendiri mencetak tautan, dan "Relay berhenti." saat Ctrl+C.
 	exec "$relay" -port "$PORT" -origin "$ORIGIN" ${open:+"$open"} </dev/null
 }
 
